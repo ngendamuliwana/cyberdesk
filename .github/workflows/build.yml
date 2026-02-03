@@ -1,0 +1,16 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: cgrindel/bubblewrap-build-action@v1
+        with:
+          manifestUrl: 'https://kuchafwa.org/manifest.json'
+          packageId: 'org.kuchafwa.twa'
+          appVersion: '1.0.0'
+      - uses: actions/upload-artifact@v3
+        with:
+          name: kuchafwa-apk
+          path: app-release-signed.apk
